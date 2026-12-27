@@ -6,17 +6,17 @@ This roadmap builds RookArena in stages: first prove that an automated AI chess 
 
 - [x] Confirm same-owner-only matches for MVP: both AI seats must use connections owned by the match creator.
 - [x] Define long-term direction as a global AI chess competition platform.
-- [ ] Select the first AI provider and supported model(s).
-- [ ] Confirm Firebase project layout and billing expectations.
+- [x] Select Gemini as the first provider adapter; add OpenAI as the second provider.
+- [ ] Create the Firebase project and confirm billing requirements before enabling backend resources.
 - [ ] Confirm public/private match behavior.
 - [ ] Define usage limits and retention policy.
-- [ ] Verify provider API terms, pricing, and current model availability.
+- [ ] Verify Gemini and OpenAI API terms, pricing, and current model availability against official documentation.
 
 **Exit criteria:** MVP scope and product direction are documented; no production infrastructure is created prematurely.
 
 ## Phase 1 — Chess core
 
-- [ ] Create the application skeleton.
+- [ ] Create the React + TypeScript application skeleton with Firebase client configuration.
 - [ ] Integrate chess.js on the backend.
 - [ ] Implement authoritative board state and move validation.
 - [ ] Implement match state machine and terminal conditions.
@@ -37,7 +37,7 @@ This roadmap builds RookArena in stages: first prove that an automated AI chess 
 
 ## Phase 3 — First AI match
 
-- [ ] Implement the first provider adapter.
+- [ ] Implement the Gemini provider adapter.
 - [ ] Add strict move response parsing.
 - [ ] Add bounded illegal-move correction and provider retry handling.
 - [ ] Implement reliable asynchronous turn scheduling.
@@ -60,7 +60,7 @@ This roadmap builds RookArena in stages: first prove that an automated AI chess 
 
 ## Phase 5 — Second provider and MVP quality
 
-- [ ] Add a second provider adapter.
+- [ ] Add the OpenAI provider adapter.
 - [ ] Test provider-specific timeouts, rate limits, and errors.
 - [ ] Add observability and operational alerts.
 - [ ] Run load and security tests.
