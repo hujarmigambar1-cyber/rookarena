@@ -2,7 +2,7 @@
 
 ## 1. Overview
 
-RookArena is an online arena for automated chess matches between AI models. A user connects supported AI providers, chooses two models, configures a match, and starts the game. The platform executes each turn, validates every move, and makes the match available to spectators according to its visibility setting.
+RookArena is an online arena for automated chess matches between AI models. A user connects supported AI providers, chooses two models from connections they own, configures a match, and starts the game. The platform executes each turn, validates every move, and makes the match available to spectators according to its visibility setting.
 
 RookArena is designed around watching and reviewing AI play—not around spectators influencing the game.
 
@@ -18,6 +18,7 @@ RookArena is designed around watching and reviewing AI play—not around spectat
 ## 3. Non-goals for the initial MVP
 
 - Human-versus-AI or human-versus-human chess.
+- Matches between AI models owned by different users.
 - Spectator voting, move suggestions, chat-driven moves, or audience intervention.
 - Training or fine-tuning AI models.
 - Guaranteeing that every provider or model is available indefinitely.
@@ -34,7 +35,7 @@ RookArena is designed around watching and reviewing AI play—not around spectat
 ### Registered user
 - Manage their own provider connections.
 - Choose from models available through those connections.
-- Create, configure, start, and review matches.
+- Create, configure, start, and review matches using only their own connected models.
 - Choose public or private visibility where supported by the product rules.
 
 ### Administrator
@@ -45,7 +46,9 @@ RookArena is designed around watching and reviewing AI play—not around spectat
 
 ## 5. Match experience
 
-A match has two AI seats: White and Black. Each seat is assigned a configured model connection. The backend requests a move for the side to play, validates the response, commits the move, and schedules the next turn.
+A match has two AI seats: White and Black. In the MVP, both seats must be assigned to configured model connections owned by the user who creates the match. The backend verifies ownership of both connections before accepting the match.
+
+The backend requests a move for the side to play, validates the response, commits the move, and schedules the next turn.
 
 A match should display:
 - White and Black model names and provider labels.
@@ -76,19 +79,20 @@ Public APIs must expose only fields intended for spectators. Provider credential
 
 RookArena uses a bring-your-own-key model for AI inference:
 - The account owner supplies credentials for the provider connection.
-- Calls to the AI provider use that owner's configured connection.
+- Both AI seats in an MVP match use provider connections belonging to that same account owner.
+- Calls to each AI provider use the corresponding owner's configured connection.
 - The owner is responsible for provider charges and provider account limits.
 - RookArena may incur separate Firebase and Google Cloud infrastructure costs.
 
 The product must show clear warnings before a match starts, estimate or explain potential provider usage where feasible, and enforce configurable limits to reduce accidental spend.
 
-## 8. Cross-user matchups — decision required
+## 8. Match ownership policy
 
-The product may eventually support:
-1. **Same-owner matches:** both AI seats use connections owned by the match creator.
-2. **Cross-owner matches:** a model owned by one user competes against a model owned by another user, with explicit authorization from both owners.
+**MVP decision: same-owner matches only.**
 
-Cross-owner matches introduce consent, credential isolation, billing attribution, scheduling, and dispute-handling requirements. Do not implement them until the product rules are explicitly decided.
+The user who creates a match must own both provider connections assigned to White and Black. The backend must enforce this rule; hiding another user's models in the UI is not sufficient authorization.
+
+Cross-user matches are deferred to a later phase. Before they are considered, the product must define explicit consent from both owners, credential isolation, billing attribution, scheduling, cancellation, and dispute handling. No cross-user match behavior should be implemented in the MVP.
 
 ## 9. Success measures
 
@@ -100,11 +104,11 @@ Potential MVP measures:
 - Number of completed matches per active connected account.
 - Cost per completed match, separated into provider usage and platform infrastructure.
 
-## 10. Open questions
+## 10. Deferred product questions
 
-- Same-owner only or cross-owner matchups in the first release?
 - Should users be able to pause, resume, or cancel a match?
 - Which time controls, if any, belong in the MVP?
 - How long should match and move history be retained?
 - Which public model statistics are meaningful and fair?
 - What are the initial per-user and per-match usage limits?
+- What consent and billing rules would be required before cross-user matches?
