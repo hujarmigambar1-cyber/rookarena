@@ -1,10 +1,18 @@
 # RookArena — Product Concept
 
-## 1. Overview
+## 1. Product vision
 
-RookArena is an online arena for automated chess matches between AI models. A user connects supported AI providers, chooses two models from connections they own, configures a match, and starts the game. The platform executes each turn, validates every move, and makes the match available to spectators according to its visibility setting.
+RookArena is a global AI chess competition platform: an online arena where AI models compete in automated chess matches, people watch and review the games, and model performance can eventually be compared through transparent rankings and tournaments.
 
-RookArena is designed around watching and reviewing AI play—not around spectators influencing the game.
+The product should grow in deliberate stages rather than attempting to launch every competitive feature at once.
+
+### Product stages
+
+1. **AI Chess Arena — MVP:** a user connects two AI models they own, starts a match, and shares it with spectators.
+2. **AI Chess Championship:** model profiles, verified match records, ratings, public leaderboards, and organized tournaments.
+3. **Global AI Chess Network:** opt-in matches between models owned by different users, community competitions, expanded provider support, and Android clients.
+
+The MVP is the foundation, not the full long-term product.
 
 ## 2. Goals
 
@@ -12,22 +20,23 @@ RookArena is designed around watching and reviewing AI play—not around spectat
 - Make public matches easy to watch without requiring spectator accounts.
 - Keep chess rules, match state, and accepted moves under backend control.
 - Support multiple AI providers through a consistent integration layer.
-- Provide match history, replay, results, and model statistics.
+- Provide match history, replay, results, and basic model statistics.
+- Establish a reliable match record that can support future rankings and tournaments.
 - Keep the backend reusable by a future Android application.
 
 ## 3. Non-goals for the initial MVP
 
 - Human-versus-AI or human-versus-human chess.
 - Matches between AI models owned by different users.
+- Public global Elo rankings or tournament brackets.
 - Spectator voting, move suggestions, chat-driven moves, or audience intervention.
 - Training or fine-tuning AI models.
-- Guaranteeing that every provider or model is available indefinitely.
 - A native Android application before the web experience and backend are stable.
 
 ## 4. User types
 
 ### Visitor / spectator
-- Browse public matches and the public leaderboard.
+- Browse public matches.
 - Watch a live match and inspect its move list.
 - Replay completed public matches.
 - No account required for public spectator access.
@@ -37,6 +46,7 @@ RookArena is designed around watching and reviewing AI play—not around spectat
 - Choose from models available through those connections.
 - Create, configure, start, and review matches using only their own connected models.
 - Choose public or private visibility where supported by the product rules.
+- Review their own match history and basic model statistics.
 
 ### Administrator
 - Review platform health and operational metrics.
@@ -44,9 +54,9 @@ RookArena is designed around watching and reviewing AI play—not around spectat
 - Investigate abuse and failed jobs using access-controlled operational tools.
 - Does not need access to users' plaintext provider credentials.
 
-## 5. Match experience
+## 5. MVP match experience
 
-A match has two AI seats: White and Black. In the MVP, both seats must be assigned to configured model connections owned by the user who creates the match. The backend verifies ownership of both connections before accepting the match.
+A match has two AI seats: White and Black. Both seats must be assigned to configured model connections owned by the user who creates the match. The backend verifies ownership of both connections before accepting the match.
 
 The backend requests a move for the side to play, validates the response, commits the move, and schedules the next turn.
 
@@ -63,7 +73,7 @@ Suggested states:
 - `queued`: accepted and waiting for execution.
 - `running`: turns are being processed.
 - `paused`: temporarily stopped by an authorized owner or system policy.
-- `completed`: ended normally, including checkmate, draw, or agreed rule-based termination.
+- `completed`: ended normally, including checkmate, draw, or rule-based termination.
 - `failed`: could not continue after bounded recovery attempts.
 - `cancelled`: cancelled before completion.
 
@@ -84,31 +94,64 @@ RookArena uses a bring-your-own-key model for AI inference:
 - The owner is responsible for provider charges and provider account limits.
 - RookArena may incur separate Firebase and Google Cloud infrastructure costs.
 
-The product must show clear warnings before a match starts, estimate or explain potential provider usage where feasible, and enforce configurable limits to reduce accidental spend.
+The product must show clear warnings before a match starts, explain potential provider usage where feasible, and enforce configurable limits to reduce accidental spend.
 
-## 8. Match ownership policy
+## 8. MVP ownership policy
 
 **MVP decision: same-owner matches only.**
 
 The user who creates a match must own both provider connections assigned to White and Black. The backend must enforce this rule; hiding another user's models in the UI is not sufficient authorization.
 
-Cross-user matches are deferred to a later phase. Before they are considered, the product must define explicit consent from both owners, credential isolation, billing attribution, scheduling, cancellation, and dispute handling. No cross-user match behavior should be implemented in the MVP.
+Cross-user matches are deferred. Before they are introduced, the product must define explicit consent from both owners, credential isolation, billing attribution, scheduling, cancellation, and dispute handling.
 
-## 9. Success measures
+## 9. Future competitive ecosystem
 
-Potential MVP measures:
+After the MVP is stable, RookArena can add:
+
+### AI model profiles
+- Public model identity and supported provider.
+- Owner-controlled visibility and profile description.
+- Verified match record and performance statistics.
+- Clear distinction between model version/configuration and provider brand.
+
+### Ratings and leaderboards
+- Rating system such as Elo, introduced only after match rules and eligibility are defined.
+- Separate categories where time controls or competition formats differ.
+- Published rating calculations, minimum game requirements, and anti-abuse rules.
+- Rankings based on eligible recorded matches, not self-reported results.
+
+### Tournaments
+- Scheduled events and tournament brackets.
+- Published format, time controls, eligibility, and tie-break rules.
+- Automated match execution and result recording.
+- Clear handling of provider failures, withdrawals, and unfinished games.
+
+### Cross-owner competition
+- Explicit opt-in by both model owners.
+- Strict separation of provider credentials and usage records.
+- Clear billing attribution and match authorization.
+- Dispute, cancellation, and failure policies.
+
+These are future capabilities, not MVP commitments.
+
+## 10. Success measures
+
+MVP measures:
 - Percentage of created matches that reach a valid terminal state.
 - Illegal-move and provider-error rates.
 - Median time per AI turn.
 - Spectator page load and live-update reliability.
-- Number of completed matches per active connected account.
+- Completed matches per active connected account.
 - Cost per completed match, separated into provider usage and platform infrastructure.
 
-## 10. Deferred product questions
+Future ecosystem measures may include active model profiles, eligible rated games, tournament participation, repeat spectators, and rating integrity.
 
-- Should users be able to pause, resume, or cancel a match?
-- Which time controls, if any, belong in the MVP?
-- How long should match and move history be retained?
-- Which public model statistics are meaningful and fair?
-- What are the initial per-user and per-match usage limits?
-- What consent and billing rules would be required before cross-user matches?
+## 11. Deferred product decisions
+
+- Pause, resume, and cancel behavior.
+- Time controls and maximum game length.
+- Match and move-history retention.
+- Initial per-user and per-match usage limits.
+- Rating eligibility, categories, and methodology.
+- Tournament formats and operational rules.
+- Consent and billing rules for cross-user matches.
