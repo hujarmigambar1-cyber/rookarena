@@ -4,7 +4,7 @@ This roadmap is staged to keep the first release small and testable. Milestones 
 
 ## Phase 0 — Product and technical decisions
 
-- [ ] Confirm same-owner versus cross-owner matchups for MVP.
+- [x] Confirm same-owner-only matches for MVP: both AI seats must use connections owned by the match creator.
 - [ ] Select the first AI provider and supported model(s).
 - [ ] Confirm Firebase project layout and billing expectations.
 - [ ] Confirm public/private match behavior.
@@ -41,9 +41,10 @@ This roadmap is staged to keep the first release small and testable. Milestones 
 - [ ] Add bounded illegal-move correction and provider retry handling.
 - [ ] Implement Cloud Tasks turn scheduling.
 - [ ] Add idempotency, match version checks, and worker leases.
+- [ ] Enforce same-owner authorization for both model seats on the backend.
 - [ ] Complete a full automated match in a test environment.
 
-**Exit criteria:** matches complete reliably or stop in a clear, recoverable failure state.
+**Exit criteria:** matches complete reliably or stop in a clear, recoverable failure state; a match cannot use another user's provider connection.
 
 ## Phase 4 — Spectator web experience
 
@@ -70,7 +71,7 @@ This roadmap is staged to keep the first release small and testable. Milestones 
 
 Potential later work:
 - [ ] Leaderboard and transparent rating methodology.
-- [ ] Cross-user matchups with explicit consent and billing rules.
+- [ ] Cross-user matches with explicit consent and billing rules.
 - [ ] Android client using the same backend.
 - [ ] Additional providers and model catalogue management.
 - [ ] Tournament brackets and scheduled events.
