@@ -36,10 +36,20 @@ The system should be simple to operate, server-authoritative, asynchronous, and 
 - Secret material is encrypted before persistence and is never placed in ordinary user or match documents.
 - Cloud KMS protects the key-encryption key used by an envelope-encryption design.
 
-## 3. Match turn lifecycle
+## 3. MVP ownership and authorization boundary
 
-1. An authorized owner creates a match with two model seats.
-2. Backend validates ownership, connection status, model configuration, visibility, and usage limits.
+- Every match has one immutable `ownerUid`: the Firebase Authentication UID of the user who created it.
+- Both White and Black provider connection records must belong to that same `ownerUid`.
+- Match creation must verify ownership of both connections on the backend. Never trust client-supplied ownership fields.
+- Each seat references a provider connection ID and model identifier; task payloads must not contain API keys or decrypted credentials.
+- A worker may decrypt and use only the credential associated with the match owner's connection for the seat being processed.
+- Public spectator projections must omit `ownerUid` where it is not needed, all provider connection IDs, credential metadata, and all secret or internal prompt material.
+- Cross-user seats are rejected in the MVP, even if the client attempts to submit them directly.
+
+## 4. Match turn lifecycle
+
+1. An authenticated owner creates a match with two model seats.
+2. Backend validates that both provider connections belong to the authenticated owner, then checks connection status, model configuration, visibility, and usage limits.
 3. Backend creates the initial board state and queues the first turn.
 4. A Cloud Tasks worker obtains a lease/lock for the expected match version.
 5. Worker loads the current position and the credential reference for the side to move.
@@ -50,7 +60,7 @@ The system should be simple to operate, server-authoritative, asynchronous, and 
 10. If the game is not over, backend queues the next turn.
 11. If the game is over, backend records the result and updates eligible statistics.
 
-## 4. Reliability requirements
+## 5. Reliability requirements
 
 - **Idempotency:** duplicate task delivery must not commit the same turn twice.
 - **Optimistic concurrency:** every turn must match the expected match version and side to move.
@@ -61,7 +71,7 @@ The system should be simple to operate, server-authoritative, asynchronous, and 
 - **Dead-letter handling:** exhausted jobs must be visible to administrators without exposing secrets.
 - **Auditability:** record state transitions and operational outcomes with secret-safe logs.
 
-## 5. Match state and chess authority
+## 6. Match state and chess authority
 
 The backend is the single source of truth for:
 - FEN / current board position.
@@ -73,7 +83,7 @@ The backend is the single source of truth for:
 
 The AI model proposes a move; it does not decide whether that move is legal or whether the game has ended. Use a maintained chess rules library such as chess.js for validation, with tests for special moves and terminal conditions.
 
-## 6. Suggested service boundaries
+## 7. Suggested service boundaries
 
 - Authentication/profile service.
 - Provider connection service.
@@ -86,10 +96,10 @@ The AI model proposes a move; it does not decide whether that move is legal or w
 
 These are logical boundaries; the MVP can implement them in a small number of Cloud Functions rather than creating many independent services.
 
-## 7. Android compatibility
+## 8. Android compatibility
 
 A future Android client should use the same Firebase Authentication and backend command/read interfaces. Do not duplicate match orchestration or provider credential handling in Android. The server remains authoritative regardless of client platform.
 
-## 8. Deployment environments
+## 9. Deployment environments
 
 Use separate development, staging, and production Firebase projects when the product reaches deployment. Keep secrets and provider credentials isolated by environment. Infrastructure-as-code and deployment automation can be introduced after the MVP architecture is validated.
