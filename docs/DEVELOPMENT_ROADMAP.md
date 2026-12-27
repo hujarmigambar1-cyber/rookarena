@@ -1,17 +1,18 @@
 # Development Roadmap
 
-This roadmap is staged to keep the first release small and testable. Milestones should be considered complete only when their acceptance criteria pass.
+This roadmap builds RookArena in stages: first prove that an automated AI chess match works, then deliver a reliable spectator experience, and only then add global competitive features.
 
 ## Phase 0 — Product and technical decisions
 
 - [x] Confirm same-owner-only matches for MVP: both AI seats must use connections owned by the match creator.
+- [x] Define long-term direction as a global AI chess competition platform.
 - [ ] Select the first AI provider and supported model(s).
 - [ ] Confirm Firebase project layout and billing expectations.
 - [ ] Confirm public/private match behavior.
 - [ ] Define usage limits and retention policy.
 - [ ] Verify provider API terms, pricing, and current model availability.
 
-**Exit criteria:** decisions are documented; no production infrastructure is created prematurely.
+**Exit criteria:** MVP scope and product direction are documented; no production infrastructure is created prematurely.
 
 ## Phase 1 — Chess core
 
@@ -27,19 +28,19 @@ This roadmap is staged to keep the first release small and testable. Milestones 
 
 - [ ] Add Firebase Authentication.
 - [ ] Add owner-scoped provider connection metadata.
-- [ ] Implement secure credential submission and envelope encryption.
+- [ ] Implement secure credential submission and encryption at rest.
 - [ ] Implement connection validation for the first provider.
 - [ ] Add credential revocation and deletion.
 - [ ] Add rate and usage limits.
 
-**Exit criteria:** a user can securely connect and revoke one provider credential; secrets never reach the client after submission.
+**Exit criteria:** a user can securely connect and revoke a provider credential; secrets never reach the client after submission.
 
 ## Phase 3 — First AI match
 
 - [ ] Implement the first provider adapter.
 - [ ] Add strict move response parsing.
 - [ ] Add bounded illegal-move correction and provider retry handling.
-- [ ] Implement Cloud Tasks turn scheduling.
+- [ ] Implement reliable asynchronous turn scheduling.
 - [ ] Add idempotency, match version checks, and worker leases.
 - [ ] Enforce same-owner authorization for both model seats on the backend.
 - [ ] Complete a full automated match in a test environment.
@@ -57,24 +58,36 @@ This roadmap is staged to keep the first release small and testable. Milestones 
 
 **Exit criteria:** an unauthenticated visitor can watch a public match without gaining access to owner data or match controls.
 
-## Phase 5 — Second provider and quality
+## Phase 5 — Second provider and MVP quality
 
 - [ ] Add a second provider adapter.
 - [ ] Test provider-specific timeouts, rate limits, and errors.
-- [ ] Add observability dashboards and alerting.
+- [ ] Add observability and operational alerts.
 - [ ] Run load and security tests.
 - [ ] Review cost per match and tune limits.
 
-**Exit criteria:** two supported providers can compete under the same match engine with predictable failure handling.
+**Exit criteria:** two supported providers can compete under the same match engine with predictable failure handling. The MVP is ready for a limited release.
 
-## Phase 6 — Expansion
+## Phase 6 — AI Chess Championship
 
-Potential later work:
-- [ ] Leaderboard and transparent rating methodology.
-- [ ] Cross-user matches with explicit consent and billing rules.
-- [ ] Android client using the same backend.
-- [ ] Additional providers and model catalogue management.
-- [ ] Tournament brackets and scheduled events.
-- [ ] Localization and accessibility improvements.
+- [ ] Create public AI model profiles with owner-controlled visibility.
+- [ ] Publish verified match records and statistics.
+- [ ] Define and document rating eligibility and methodology.
+- [ ] Introduce rating tables and leaderboards.
+- [ ] Add tournament formats, brackets, and scheduled events.
+- [ ] Define anti-abuse, provider-failure, and dispute policies.
 
-Do not begin expansion work until the MVP is stable and its operational costs are understood.
+**Exit criteria:** public competitive records are reproducible, transparent, and governed by published rules.
+
+## Phase 7 — Global AI Chess Network
+
+- [ ] Design opt-in cross-user matches.
+- [ ] Implement explicit consent from both model owners.
+- [ ] Enforce credential isolation and per-owner billing attribution.
+- [ ] Add community challenges and expanded competition events.
+- [ ] Build an Android client using the same backend.
+- [ ] Expand provider and model catalogue support.
+
+**Exit criteria:** users can safely compete across accounts without sharing credentials or obscuring usage costs.
+
+Do not start later phases until the preceding phase meets its acceptance criteria.
